@@ -1,0 +1,163 @@
+.footer {
+  position: relative;
+  background: var(--surface-dark);
+  padding-top: 5rem;
+  overflow: hidden;
+}
+
+.footer__gradient-line {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--gradient-accent);
+}
+
+.footer__grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr 1.3fr;
+  gap: 3rem;
+  padding-bottom: 4rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.footer__brand { display: flex; flex-direction: column; gap: 1.25rem; }
+
+.footer__logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.footer__logo-text { font-family: var(--font-heading); font-size: 1.25rem; font-weight: 800; }
+.footer__logo-dot { background: var(--gradient-accent); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+.footer__desc {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  line-height: 1.7;
+  max-width: 280px;
+}
+
+.footer__social { display: flex; gap: 0.5rem; }
+
+.footer__social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px; height: 40px;
+  border-radius: var(--radius-lg);
+  background: var(--surface-card);
+  color: var(--text-muted);
+  transition: all var(--transition-base);
+  border: 1px solid var(--border-subtle);
+  font-size: 1rem;
+}
+
+.footer__social-link:hover {
+  background: var(--color-accent);
+  color: #fff;
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-glow);
+}
+
+.footer__col { display: flex; flex-direction: column; gap: 0.75rem; }
+
+.footer__col-title {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.footer__link {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  transition: all var(--transition-fast);
+}
+
+.footer__link:hover {
+  color: var(--color-accent-light);
+  transform: translateX(4px);
+}
+
+.footer__newsletter { display: flex; flex-direction: column; gap: 0.75rem; }
+.footer__newsletter-text { color: var(--text-muted); font-size: 0.875rem; }
+
+.footer__newsletter-form { display: flex; gap: 0.5rem; }
+
+.footer__newsletter-input {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  color: #fff;
+  font-size: 0.875rem;
+  font-family: var(--font-body);
+  outline: none;
+  transition: all var(--transition-base);
+}
+
+.footer__newsletter-input:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-glow);
+}
+
+.footer__newsletter-input::placeholder { color: var(--text-muted); }
+
+.footer__newsletter-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px; height: 44px;
+  border-radius: var(--radius-lg);
+  background: var(--gradient-accent);
+  color: #fff;
+  flex-shrink: 0;
+  transition: all var(--transition-base);
+}
+
+.footer__newsletter-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow);
+}
+
+.footer__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem 0;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.footer__bottom-links { display: flex; gap: 2rem; }
+.footer__bottom-links a { color: var(--text-muted); transition: color var(--transition-fast); }
+.footer__bottom-links a:hover { color: var(--color-accent-light); }
+
+@media (max-width: 1024px) {
+  .footer__grid { grid-template-columns: 1fr 1fr 1fr; }
+  .footer__brand { grid-column: 1 / -1; }
+  .footer__newsletter { grid-column: 1 / -1; }
+}
+
+@media (max-width: 640px) {
+  .footer__grid { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .footer__bottom { flex-direction: column; gap: 1rem; text-align: center; }
+  .footer__bottom-links { flex-wrap: wrap; justify-content: center; gap: 1rem; }
+}
+
+
+[data-theme="light"] .footer {
+  background: #EFF3F8;
+}
+
+[data-theme="light"] .footer__social-link {
+  background: #fff;
+}
+
+[data-theme="light"] .footer__newsletter-input {
+  background: #fff;
+  color: var(--text-primary);
+  border-color: rgba(15, 23, 42, 0.1);
+}

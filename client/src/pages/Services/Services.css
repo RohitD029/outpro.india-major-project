@@ -1,0 +1,60 @@
+
+.srv-hero { position: relative; padding: calc(var(--navbar-height) + 5rem) 0 5rem; text-align: center; overflow: hidden; }
+.srv-hero__bg { position: absolute; inset: 0; }
+.srv-hero__orb { position: absolute; border-radius: 50%; filter: blur(80px); }
+.srv-hero__orb--1 { width: 400px; height: 400px; background: radial-gradient(circle, rgba(37,99,235,0.2) 0%, transparent 70%); top: 0; right: -100px; animation: float 8s ease-in-out infinite; }
+.srv-hero__orb--2 { width: 350px; height: 350px; background: radial-gradient(circle, rgba(245,158,11,0.15) 0%, transparent 70%); bottom: -50px; left: -100px; animation: float 10s ease-in-out infinite reverse; }
+.srv-hero__content { position: relative; z-index: 1; opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+.srv-hero__content.visible { opacity: 1; transform: translateY(0); }
+.srv-hero__title { font-size: 3.75rem; font-weight: 900; margin-bottom: 1.5rem; letter-spacing: -0.03em; }
+.srv-hero__subtitle { font-size: 1.125rem; color: var(--text-muted); max-width: 600px; margin: 0 auto; line-height: 1.7; }
+
+
+.srv-list__items { display: flex; flex-direction: column; gap: 5rem; }
+.srv-list__item { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 4rem; align-items: center; opacity: 0; }
+.srv-list__item.animate { animation: fadeInUp 0.6s ease-out forwards; }
+.srv-list__item--reverse { direction: rtl; }
+.srv-list__item--reverse > * { direction: ltr; }
+.srv-list__icon { display: inline-flex; align-items: center; justify-content: center; width: 72px; height: 72px; border-radius: var(--radius-xl); margin-bottom: 1.5rem; }
+.srv-list__content h2 { font-size: 1.875rem; font-weight: 800; margin-bottom: 0.25rem; }
+.srv-list__subtitle { font-size: 0.875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1.25rem; }
+.srv-list__desc { color: var(--text-muted); line-height: 1.8; margin-bottom: 1.5rem; }
+.srv-list__features { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem 1.5rem; margin-bottom: 2rem; }
+.srv-list__features li { display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; color: var(--text-secondary); }
+.srv-list__visual { display: flex; justify-content: center; }
+.srv-list__stats { display: flex; align-items: center; gap: 2rem; padding: 2rem 3rem; }
+.srv-list__stat { text-align: center; }
+.srv-list__stat span:first-child { font-family: var(--font-heading); font-size: 2.25rem; font-weight: 900; display: block; }
+.srv-list__stat span:last-child { font-size: 0.875rem; color: var(--text-muted); }
+.srv-list__divider { width: 1px; height: 60px; background: var(--border-subtle); }
+
+
+.srv-process__grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; }
+.srv-process__card { text-align: center; opacity: 0; }
+.srv-process__card.animate { animation: fadeInUp 0.6s ease-out forwards; }
+.srv-process__step { font-family: var(--font-heading); font-size: 2.25rem; font-weight: 900; background: var(--gradient-accent); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; opacity: 0.3; display: block; margin-bottom: 0.5rem; }
+.srv-process__card h3 { font-size: 1.125rem; font-weight: 700; margin-bottom: 0.5rem; }
+.srv-process__card p { font-size: 0.875rem; color: var(--text-muted); line-height: 1.6; }
+
+
+.srv-cta__content { text-align: center; padding: 4rem; opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+.srv-cta__content.animate { opacity: 1; transform: translateY(0); }
+.srv-cta__content h2 { font-size: 1.875rem; font-weight: 800; margin-bottom: 1rem; }
+.srv-cta__content p { font-size: 1.125rem; color: var(--text-muted); margin-bottom: 2rem; }
+
+@media (max-width: 1024px) {
+  .srv-hero__title { font-size: 3rem; }
+  .srv-list__item { grid-template-columns: 1fr; }
+  .srv-list__item--reverse { direction: ltr; }
+  .srv-process__grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .srv-hero__title { font-size: 2rem; }
+  .srv-list__features { grid-template-columns: 1fr; }
+  .srv-process__grid { grid-template-columns: 1fr 1fr; }
+}
+
+
+[data-theme="light"] .srv-hero__orb { opacity: 0.5; }
+[data-theme="light"] .srv-list__stats { box-shadow: var(--shadow-card); }
